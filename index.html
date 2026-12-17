@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MNA — Music Dashboard</title>
+
+  <!-- Fonts: Poppins (제목 계열), Pretendard (본문 계열) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&family=Noto+Sans+KR:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/top-bar.css" />
+  <link rel="stylesheet" href="styles/button.css" />
+  <link rel="stylesheet" href="styles/hero.css" />
+  <link rel="stylesheet" href="styles/card.css" />
+  <link rel="stylesheet" href="styles/badge.css" />
+  <link rel="stylesheet" href="styles/list-item.css" />
+  <link rel="stylesheet" href="styles/music-report.css" />
+</head>
+<body>
+  <!-- Top bar (Figma 205:60) -->
+  <header class="top-bar">
+    <a class="top-bar__logo mna-type-s2" href="#menu01" aria-label="MNA 홈">MNA</a>
+
+    <nav aria-label="주요 메뉴">
+      <ul class="top-bar__menu">
+        <li><a class="nav-item mna-type-s2" href="#menu01" aria-current="page">Menu01</a></li>
+        <li><a class="nav-item mna-type-s2" href="#menu02">Menu02</a></li>
+        <li><a class="nav-item mna-type-s2" href="#menu03">Menu03</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Latest played music (Figma 196:6601) -->
+    <section class="hero" aria-labelledby="hero-label">
+      <!-- 최근에 들은 곡: 실제 감상 기록의 커버·제목·아티스트로 바꿔 끼우면 됩니다 -->
+      <img class="hero__bg" src="assets/placeholder-square.svg" alt="" />
+
+      <h2 class="hero__label mna-type-s2" id="hero-label">Latest played music</h2>
+
+      <div class="hero__content">
+        <div class="hero__song">
+          <h1 class="hero__title mna-type-h1">NEON</h1>
+          <p class="hero__artist mna-type-h3">A2oLite</p>
+        </div>
+
+        <div class="hero__actions">
+          <button class="btn btn--primary mna-type-s1" type="button" id="play-button" aria-pressed="false">Play</button>
+          <button class="btn btn--icon btn--like" type="button" id="like-button" aria-pressed="true" aria-label="좋아요">
+            <img class="btn__icon" src="assets/heart.svg" width="24" height="24" alt="" />
+          </button>
+        </div>
+      </div>
+
+      <img class="hero__cover" src="assets/placeholder-square.svg" alt="A2oLite – NEON 앨범 커버 (자리표시 이미지)" />
+    </section>
+
+    <!-- Music Report 바텀시트 (Figma 196:6628) -->
+    <section class="report-sheet" aria-labelledby="report-label">
+      <h2 class="report-sheet__label mna-type-s2" id="report-label">Music Report</h2>
+
+      <div class="report-grid">
+        <div class="report-row report-row--top">
+          <!-- Listener card (Figma 196:6631) — Light 카드 -->
+          <article class="card card--light card--listener">
+            <img class="card__media" src="assets/characters/one-genre-night-owl.png"
+                 alt="리스너 캐릭터: One Genre Night Owl" />
+            <header class="card__header">
+              <h3 class="card__title mna-type-s1">Listener card</h3>
+              <p class="card__subtitle mna-type-description">Your listening activity character</p>
+            </header>
+          </article>
+
+          <!-- Total listening time (Figma 196:6635) — Dark 카드, 이번 달 감상 시간 합계 -->
+          <article class="card card--dark">
+            <header class="card__header">
+              <h3 class="card__title mna-type-s1">Total Listening time</h3>
+              <p class="card__subtitle mna-type-description">Your total listening time during this month</p>
+            </header>
+
+            <div class="kpi">
+              <p class="kpi__value mna-type-h2">
+                <time datetime="PT42H18M">42h 18m</time>
+              </p>
+              <p class="trend">
+                <span class="badge mna-type-description">
+                  <img class="badge__icon" src="assets/caret-up.svg" width="12" height="12" alt="증가" />
+                  20 h
+                </span>
+                <span class="trend__period mna-type-body">from last month</span>
+              </p>
+            </div>
+          </article>
+
+          <!-- Listening time (Figma 196:6648) — 이번 주 요일별 감상 시간
+               --value: 감상 시간(h), --max: 이번 주 최댓값. 아직 오지 않은 요일은 막대 없이 "-" -->
+          <article class="card card--dark">
+            <header class="card__header">
+              <h3 class="card__title mna-type-s1">Listening time</h3>
+              <p class="card__subtitle mna-type-description">Your listening activity this week</p>
+            </header>
+
+            <ul class="week-chart" style="--max: 6" aria-label="이번 주 요일별 감상 시간">
+              <li class="week-chart__day">
+                <span class="mna-type-description">1h</span>
+                <span class="week-chart__track" aria-hidden="true"><span class="week-chart__bar" style="--value: 1"></span></span>
+                <span class="mna-type-body">Mon</span>
+              </li>
+              <li class="week-chart__day">
+                <span class="mna-type-description">6h</span>
+                <span class="week-chart__track" aria-hidden="true"><span class="week-chart__bar" style="--value: 6"></span></span>
+                <span class="mna-type-body">Tue</span>
+              </li>
+              <li class="week-chart__day">
+                <span class="mna-type-description">2h</span>
+                <span class="week-chart__track" aria-hidden="true"><span class="week-chart__bar" style="--value: 2"></span></span>
+                <span class="mna-type-body">Wed</span>
+              </li>
+              <li class="week-chart__day">
+                <span class="mna-type-description">5h</span>
+                <span class="week-chart__track" aria-hidden="true"><span class="week-chart__bar" style="--value: 5"></span></span>
+                <span class="mna-type-body">Thu</span>
+              </li>
+              <li class="week-chart__day" aria-current="date">
+                <span class="mna-type-description">2h</span>
+                <span class="week-chart__track" aria-hidden="true"><span class="week-chart__bar" style="--value: 2"></span></span>
+                <span class="mna-type-body">Fri</span>
+              </li>
+              <li class="week-chart__day">
+                <span class="mna-type-description">-</span>
+                <span class="week-chart__track" aria-hidden="true"></span>
+                <span class="mna-type-body">Sat</span>
+              </li>
+              <li class="week-chart__day">
+                <span class="mna-type-description">-</span>
+                <span class="week-chart__track" aria-hidden="true"></span>
+                <span class="mna-type-body">Sun</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="report-row report-row--bottom">
+          <!-- Genre distribution (Figma 196:6697) — 이번 달 선호 장르, 최대 5개
+               조각: pathLength=100 기준. stroke-dasharray="비율 100", stroke-dashoffset="-앞 조각들의 비율 합"
+               규칙은 components/chart.md "Genre donut" 참고 -->
+          <article class="card card--dark">
+            <header class="card__header">
+              <h3 class="card__title mna-type-s1">Genre distribution</h3>
+              <p class="card__subtitle mna-type-description">Your most-played genres this month</p>
+            </header>
+
+            <div class="genre-chart">
+              <svg class="donut" viewBox="0 0 221 221" aria-hidden="true">
+                <circle class="donut__segment chart-color-1" cx="110.5" cy="110.5" r="83.5" pathLength="100" stroke-dasharray="45 100" stroke-dashoffset="0" />
+                <circle class="donut__segment chart-color-2" cx="110.5" cy="110.5" r="83.5" pathLength="100" stroke-dasharray="22 100" stroke-dashoffset="-45" />
+                <circle class="donut__segment chart-color-3" cx="110.5" cy="110.5" r="83.5" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-67" />
+                <circle class="donut__segment chart-color-4" cx="110.5" cy="110.5" r="83.5" pathLength="100" stroke-dasharray="10 100" stroke-dashoffset="-82" />
+                <circle class="donut__segment chart-color-5" cx="110.5" cy="110.5" r="83.5" pathLength="100" stroke-dasharray="8 100" stroke-dashoffset="-92" />
+              </svg>
+
+              <ul class="legend" aria-label="이번 달 장르 비율">
+                <li class="legend__item chart-color-1">
+                  <span class="legend__dot" aria-hidden="true"></span>
+                  <span class="legend__label mna-type-body"><span class="legend__name">K-Pop</span><span class="legend__value">45%</span></span>
+                </li>
+                <li class="legend__item chart-color-2">
+                  <span class="legend__dot" aria-hidden="true"></span>
+                  <span class="legend__label mna-type-body"><span class="legend__name">R&amp;B</span><span class="legend__value">22%</span></span>
+                </li>
+                <li class="legend__item chart-color-3">
+                  <span class="legend__dot" aria-hidden="true"></span>
+                  <span class="legend__label mna-type-body"><span class="legend__name">Electronic</span><span class="legend__value">15%</span></span>
+                </li>
+                <li class="legend__item chart-color-4">
+                  <span class="legend__dot" aria-hidden="true"></span>
+                  <span class="legend__label mna-type-body"><span class="legend__name">Hip-hop</span><span class="legend__value">10%</span></span>
+                </li>
+                <li class="legend__item chart-color-5">
+                  <span class="legend__dot" aria-hidden="true"></span>
+                  <span class="legend__label mna-type-body"><span class="legend__name">Indie</span><span class="legend__value">8%</span></span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Favorite Artist (Figma 196:6741) — 1위는 대표 이미지, 2–5위는 리스트 -->
+          <article class="card card--dark card--favorite">
+            <header class="card__header">
+              <h3 class="card__title mna-type-s1">Favorite Artist</h3>
+              <p class="card__subtitle mna-type-description">Your most-played artist this month</p>
+            </header>
+
+            <!-- 1위 이미지와 2–5위 리스트는 같은 높이: 리스트 위·아래가 이미지 위·아래에 맞춰짐 -->
+            <div class="favorite">
+                <figure class="favorite__top">
+                  <img class="favorite__cover" src="assets/placeholder-wide.svg" alt="kiikii 아티스트 사진 (자리표시 이미지)" />
+                  <figcaption class="favorite__caption">
+                    <p class="favorite__title mna-type-h3">kiikii</p>
+                    <p class="favorite__meta mna-type-body">
+                      <span class="plays">
+                        <img class="plays__icon" src="assets/headphones.svg" width="16" height="16" alt="재생" />
+                        200
+                      </span>
+                    </p>
+                  </figcaption>
+                </figure>
+
+              <ol class="rank-list" start="2" aria-label="2위부터 5위">
+                <li>
+                  <a class="rank-item" href="#">
+                    <span class="rank-item__rank mna-type-s2">2</span>
+                    <span class="rank-item__info">
+                      <span class="rank-item__name mna-type-s2">Artist</span>
+                      <span class="plays mna-type-description">
+                        <img class="plays__icon" src="assets/headphones.svg" width="12" height="12" alt="재생" />
+                        180
+                      </span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a class="rank-item" href="#">
+                    <span class="rank-item__rank mna-type-s2">3</span>
+                    <span class="rank-item__info">
+                      <span class="rank-item__name mna-type-s2">Artist</span>
+                      <span class="plays mna-type-description">
+                        <img class="plays__icon" src="assets/headphones.svg" width="12" height="12" alt="재생" />
+                        150
+                      </span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a class="rank-item" href="#">
+                    <span class="rank-item__rank mna-type-s2">4</span>
+                    <span class="rank-item__info">
+                      <span class="rank-item__name mna-type-s2">Artist</span>
+                      <span class="plays mna-type-description">
+                        <img class="plays__icon" src="assets/headphones.svg" width="12" height="12" alt="재생" />
+                        120
+                      </span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a class="rank-item" href="#">
+                    <span class="rank-item__rank mna-type-s2">5</span>
+                    <span class="rank-item__info">
+                      <span class="rank-item__name mna-type-s2">Artist</span>
+                      <span class="plays mna-type-description">
+                        <img class="plays__icon" src="assets/headphones.svg" width="12" height="12" alt="재생" />
+                        90
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 현재 위치(hash)에 맞춰 Active 메뉴를 표시합니다.
+    const navItems = document.querySelectorAll(".nav-item");
+
+    function syncActive() {
+      const hash = location.hash || "#menu01";
+      navItems.forEach((item) => {
+        if (item.getAttribute("href") === hash) {
+          item.setAttribute("aria-current", "page");
+        } else {
+          item.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    window.addEventListener("hashchange", syncActive);
+    syncActive();
+
+    // ---------- Latest played music ----------
+    // 재생 버튼: Play ↔ Pause
+    const playButton = document.getElementById("play-button");
+    playButton.addEventListener("click", () => {
+      const playing = playButton.getAttribute("aria-pressed") !== "true";
+      playButton.setAttribute("aria-pressed", String(playing));
+      playButton.textContent = playing ? "Pause" : "Play";
+    });
+
+    // 좋아요 버튼: 누를 때마다 켜고 끕니다
+    const likeButton = document.getElementById("like-button");
+    likeButton.addEventListener("click", () => {
+      const liked = likeButton.getAttribute("aria-pressed") !== "true";
+      likeButton.setAttribute("aria-pressed", String(liked));
+    });
+  </script>
+</body>
+</html>

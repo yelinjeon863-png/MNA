@@ -1,0 +1,9 @@
+<!-- 회색 더미 이미지 (정사각형): 실제 앨범 커버로 교체할 자리 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <rect width="640" height="640" fill="#696969"/>
+  <g fill="none" stroke="#C3C3C5" stroke-width="12" stroke-linejoin="round" opacity="0.8">
+    <rect x="240" y="250" width="160" height="140" rx="12"/>
+    <path d="M250 380 L300 320 L335 355 L360 330 L390 380"/>
+  </g>
+  <circle cx="360" cy="285" r="14" fill="#C3C3C5" opacity="0.8"/>
+</svg>

@@ -1,0 +1,64 @@
+/* Button — components/button.md
+   Figma: Button (203:30) */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  border: 0;
+  border-radius: var(--mna-radius-full);
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--mna-text-accent);
+  outline-offset: 4px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Primary ---------- */
+.btn--primary {
+  padding: var(--mna-space-12) var(--mna-space-32);
+  background-color: var(--mna-bg-accent);
+  color: var(--mna-text-on-accent);
+  white-space: nowrap;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--mna-bg-accent) 85%, transparent);
+}
+
+.btn--primary:active:not(:disabled) {
+  background-color: var(--mna-bg-accent-pressed);
+}
+
+/* ---------- Icon ---------- */
+.btn--icon {
+  width: 60px;
+  padding: 0;
+  background-color: var(--mna-bg-surface-inverse);
+}
+
+.btn--icon:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--mna-bg-surface-inverse) 85%, transparent);
+}
+
+/* 아이콘 24px (색: icon/accent — SVG 파일에 들어 있음) */
+.btn__icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+/* 좋아요 토글: 누르지 않은 상태는 회색 하트 */
+.btn--like[aria-pressed="false"] .btn__icon {
+  filter: grayscale(1);
+  opacity: 0.6;
+}

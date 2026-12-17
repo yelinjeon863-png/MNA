@@ -1,0 +1,65 @@
+/* List item / Rank — components/list-item.md
+   Figma: List item / Rank (204:68) */
+
+.rank-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  gap: var(--mna-space-20);
+  height: 80px;
+  padding: var(--mna-space-12) 0;
+  border-bottom: 1px solid var(--mna-border-divider);
+  color: var(--mna-text-primary);
+  text-decoration: none;
+  transition: background-color 0.15s ease, padding 0.15s ease;
+}
+
+/* Hover: 흰색 6% 배경 + 좌우 12, 모서리 8 (Figma 204:60) */
+.rank-item:hover {
+  padding-inline: var(--mna-space-12);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--mna-bg-surface-inverse) 6%, transparent);
+}
+
+.rank-item:focus-visible {
+  outline: 2px solid var(--mna-text-accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.rank-item__rank {
+  flex-shrink: 0;
+}
+
+.rank-item__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* 이름이 길면 한 줄 말줄임 */
+.rank-item__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 재생 수: 헤드폰 아이콘 + 숫자 */
+.plays {
+  display: flex;
+  align-items: center;
+  gap: var(--mna-space-4);
+  color: var(--mna-text-secondary);
+}
+
+.plays__icon {
+  display: block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+}

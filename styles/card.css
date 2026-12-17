@@ -1,0 +1,68 @@
+/* Card — components/card.md
+   Figma: Card (204:32) */
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mna-space-24);
+  min-width: 0;
+  padding: var(--mna-space-28) var(--mna-space-20);
+  border-radius: var(--mna-radius-md);
+  overflow: hidden;
+}
+
+/* ---------- Header ---------- */
+.card__header {
+  display: flex;
+  flex-direction: column;
+}
+
+.card__title,
+.card__subtitle {
+  margin: 0;
+}
+
+/* 부제는 한 줄로 끝냅니다 */
+.card__subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Dark ---------- */
+.card--dark {
+  background: var(--mna-bg-surface);
+}
+
+.card--dark .card__title {
+  color: var(--mna-text-primary);
+}
+
+.card--dark .card__subtitle {
+  color: var(--mna-text-secondary);
+}
+
+/* ---------- Light (이미지·캐릭터가 주인공인 카드) ---------- */
+.card--light {
+  background: var(--mna-bg-surface-inverse);
+}
+
+.card--light .card__title {
+  color: var(--mna-text-on-light);
+}
+
+.card--light .card__subtitle {
+  color: var(--mna-text-on-light-secondary);
+}
+
+/* 카드를 가득 채우는 이미지 (같은 radius/md로 잘림) */
+.card__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

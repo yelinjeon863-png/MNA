@@ -1,0 +1,66 @@
+/* Top bar — components/top-bar.md
+   Figma: Top bar (205:60), Nav item (205:59) */
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  /* 로고와 메뉴 글자 줄을 맞추고, Active 점은 아래로 늘어나게 둡니다 */
+  align-items: flex-start;
+  gap: var(--mna-space-60);
+  width: 100%;
+  height: 108px;
+  padding: var(--mna-space-40) var(--mna-space-60);
+  background: var(--mna-bg-page);
+}
+
+.top-bar__logo {
+  color: var(--mna-text-accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.top-bar__menu {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mna-space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Nav item ---------- */
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mna-space-4);
+  color: var(--mna-text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.nav-item:hover {
+  color: var(--mna-text-secondary);
+}
+
+/* Active: text/accent + 4px 점 (높이 30 → 38) */
+.nav-item[aria-current="page"] {
+  color: var(--mna-text-accent);
+}
+
+.nav-item[aria-current="page"]::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: url("../assets/nav-indicator.svg") no-repeat center / 4px 4px;
+}
+
+.top-bar__logo:focus-visible,
+.nav-item:focus-visible {
+  outline: 2px solid var(--mna-text-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}

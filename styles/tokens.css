@@ -1,0 +1,178 @@
+/* MNA Foundations — foundation.md 의 토큰을 그대로 옮긴 파일입니다. */
+:root {
+  /* ---------- Primitives ---------- */
+  --mna-navy-950: #0c0e26;
+  --mna-navy-800: #1a1c29;
+  --mna-slate-700: #2d2f3d;
+  --mna-gray-500: #696969;
+  --mna-gray-400: #7a7d8f;
+  --mna-gray-300: #c3c3c5;
+  --mna-gray-200: #d9d9d9;
+  --mna-white: #fefefe;
+  --mna-mint-400: #5cffd6;
+  --mna-mint-700: #00ae83;
+  --mna-purple-500: #6158c1;
+  --mna-magenta-500: #ff00ff;
+  --mna-yellow-300: #ffe367;
+  --mna-lime-400: #d8ff3e;
+
+  /* ---------- Semantic: Background ---------- */
+  --mna-bg-page: var(--mna-navy-950);
+  --mna-bg-surface: var(--mna-slate-700);
+  --mna-bg-surface-inverse: var(--mna-white);
+  --mna-bg-accent: var(--mna-mint-400);
+  --mna-bg-accent-pressed: var(--mna-mint-700); /* Primary 버튼 Pressed */
+  --mna-bg-dim: rgba(0, 0, 0, 0.4); /* 이미지 위 검은색 딤드 40% */
+  --mna-bg-dim-strong: rgba(0, 0, 0, 0.5); /* 이미지 위 텍스트 아래 딤드 50% */
+
+  /* ---------- Semantic: Text & Icon ---------- */
+  --mna-text-primary: var(--mna-white);
+  --mna-text-secondary: var(--mna-gray-200);
+  --mna-text-tertiary: var(--mna-gray-300);
+  --mna-text-muted: var(--mna-gray-500);
+  --mna-text-accent: var(--mna-mint-400);
+  --mna-text-positive: var(--mna-mint-700);
+  --mna-text-on-accent: var(--mna-navy-950);
+  --mna-text-on-light: var(--mna-navy-800);
+  --mna-text-on-light-secondary: var(--mna-gray-400);
+  --mna-icon-accent: var(--mna-mint-700);
+
+  /* ---------- Semantic: Border ---------- */
+  --mna-border-divider: var(--mna-gray-500);
+
+  /* ---------- Semantic: Chart ---------- */
+  --mna-chart-1: var(--mna-mint-400);
+  --mna-chart-2: var(--mna-purple-500);
+  --mna-chart-3: var(--mna-yellow-300);
+  --mna-chart-4: var(--mna-magenta-500);
+  --mna-chart-5: var(--mna-lime-400);
+  --mna-chart-bar-inactive: var(--mna-gray-500);
+  --mna-chart-bar-active: var(--mna-mint-400);
+
+  /* ---------- Gradient ---------- */
+  --mna-gradient-hero: linear-gradient(90deg, var(--mna-purple-500), var(--mna-mint-400));
+
+  /* ---------- Radius ---------- */
+  --mna-radius-md: 20px;
+  --mna-radius-lg: 24px;
+  --mna-radius-full: 999px;
+
+  /* ---------- Typography ---------- */
+  --mna-font-display: "Poppins", sans-serif;
+  --mna-font-text: "Pretendard", "Noto Sans KR", sans-serif;
+  --mna-line-height: 1.5;
+
+  --mna-type-h1-size: 64px;
+  --mna-type-h1-weight: 500;
+  --mna-type-h1-letter-spacing: -1.28px;
+
+  --mna-type-h2-size: 48px;
+  --mna-type-h2-weight: 500;
+  --mna-type-h2-letter-spacing: -0.72px;
+
+  --mna-type-h3-size: 32px;
+  --mna-type-h3-weight: 500;
+  --mna-type-h3-letter-spacing: -0.32px;
+
+  --mna-type-s1-size: 22px;
+  --mna-type-s1-weight: 500;
+  --mna-type-s1-letter-spacing: 0;
+
+  --mna-type-s2-size: 20px;
+  --mna-type-s2-weight: 500;
+  --mna-type-s2-letter-spacing: 0;
+
+  --mna-type-body-size: 16px;
+  --mna-type-body-weight: 400;
+  --mna-type-body-letter-spacing: 0;
+
+  --mna-type-description-size: 13px;
+  --mna-type-description-weight: 400;
+  --mna-type-description-letter-spacing: 0;
+
+  /* ---------- Spacing ---------- */
+  --mna-space-4: 4px;
+  --mna-space-8: 8px;
+  --mna-space-12: 12px;
+  --mna-space-16: 16px;
+  --mna-space-20: 20px;
+  --mna-space-24: 24px;
+  --mna-space-28: 28px;
+  --mna-space-32: 32px;
+  --mna-space-40: 40px;
+  --mna-space-60: 60px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--mna-bg-page);
+  color: var(--mna-text-primary);
+  font-family: var(--mna-font-text);
+  font-size: var(--mna-type-body-size);
+  line-height: var(--mna-line-height);
+}
+
+/* ---------- Text styles ---------- */
+.mna-type-h1 {
+  font-family: var(--mna-font-display);
+  font-size: var(--mna-type-h1-size);
+  font-weight: var(--mna-type-h1-weight);
+  letter-spacing: var(--mna-type-h1-letter-spacing);
+  line-height: var(--mna-line-height);
+}
+
+.mna-type-h2 {
+  font-family: var(--mna-font-display);
+  font-size: var(--mna-type-h2-size);
+  font-weight: var(--mna-type-h2-weight);
+  letter-spacing: var(--mna-type-h2-letter-spacing);
+  line-height: var(--mna-line-height);
+}
+
+.mna-type-h3 {
+  font-family: var(--mna-font-display);
+  font-size: var(--mna-type-h3-size);
+  font-weight: var(--mna-type-h3-weight);
+  letter-spacing: var(--mna-type-h3-letter-spacing);
+  line-height: var(--mna-line-height);
+}
+
+.mna-type-s1 {
+  font-family: var(--mna-font-display);
+  font-size: var(--mna-type-s1-size);
+  font-weight: var(--mna-type-s1-weight);
+  letter-spacing: var(--mna-type-s1-letter-spacing);
+  line-height: var(--mna-line-height);
+}
+
+/* MNA/S2 텍스트 스타일 */
+.mna-type-s2 {
+  font-family: var(--mna-font-display);
+  font-size: var(--mna-type-s2-size);
+  font-weight: var(--mna-type-s2-weight);
+  letter-spacing: var(--mna-type-s2-letter-spacing);
+  line-height: var(--mna-line-height);
+}
+
+.mna-type-body {
+  font-family: var(--mna-font-text);
+  font-size: var(--mna-type-body-size);
+  font-weight: var(--mna-type-body-weight);
+  letter-spacing: var(--mna-type-body-letter-spacing);
+  line-height: var(--mna-line-height);
+}
+
+.mna-type-description {
+  font-family: var(--mna-font-text);
+  font-size: var(--mna-type-description-size);
+  font-weight: var(--mna-type-description-weight);
+  letter-spacing: var(--mna-type-description-letter-spacing);
+  line-height: var(--mna-line-height);
+}

@@ -1,0 +1,284 @@
+/* Music Report 바텀시트
+   Figma: 196:6628 — 1440 × 952
+   바텀시트 모양이지만 이 페이지에서는 고정돼 있어 드래그·닫기가 없습니다. */
+
+.report-sheet {
+  position: relative;
+  /* 모서리가 Hero 위로 보이도록 radius 만큼 겹칩니다 */
+  margin-top: calc(var(--mna-radius-lg) * -1);
+  padding: var(--mna-space-32) var(--mna-space-60) var(--mna-space-60);
+  border-radius: var(--mna-radius-lg) var(--mna-radius-lg) 0 0;
+  background: var(--mna-bg-page);
+}
+
+.report-sheet__label {
+  margin: 0 0 var(--mna-space-40);
+  color: var(--mna-text-secondary);
+}
+
+/* 카드 그리드: 가로 간격 24, 세로 간격 32 */
+.report-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mna-space-32);
+}
+
+.report-row {
+  display: grid;
+  gap: var(--mna-space-24);
+}
+
+/* 1행: Listener card · Total listening time · Listening time (382 : 432 : 458)
+   Listener card는 캐릭터 이미지(382×370)에 글자가 들어 있어 잘리지 않게 폭을 고정합니다 */
+.report-row--top {
+  grid-template-columns: 382px 432fr 458fr;
+  height: 370px;
+}
+
+/* Listener card: 캐릭터 이미지 위라서 밝은 글자를 씁니다 */
+.card--listener .card__title {
+  color: var(--mna-text-primary); /* #FEFEFE */
+}
+
+.card--listener .card__subtitle {
+  color: var(--mna-text-secondary); /* #D9D9D9 */
+}
+
+/* Total listening time: KPI 숫자는 카드 하단에 정렬합니다 */
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mna-space-4);
+  margin-top: auto;
+}
+
+.kpi__value {
+  margin: 0;
+  color: var(--mna-text-accent);
+  white-space: nowrap;
+}
+
+/* Listening time: 요일별 막대 차트 */
+.week-chart {
+  display: flex;
+  justify-content: center;
+  gap: var(--mna-space-8);
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week-chart__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mna-space-16);
+  /* 기본 42, 공간이 모자라면 7개가 똑같이 줄어듭니다 */
+  flex: 0 1 42px;
+  min-width: 0;
+  color: var(--mna-text-primary);
+  text-align: center;
+}
+
+/* 막대 영역 높이 100.
+   [프로토타입] 막대 높이 = 최소 20 + 남은 80을 최댓값 대비 비율로 (정확한 비례 아님)
+   [MCP 연결 후] 100px × 값 / 최댓값 으로 바꿉니다 → components/chart.md "비례 규칙" */
+.week-chart__track {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100px;
+}
+
+.week-chart__bar {
+  width: 100%;
+  height: calc(20px + 80px * var(--value) / var(--max));
+  border-radius: var(--mna-radius-full) var(--mna-radius-full) 0 0;
+  background: var(--mna-chart-bar-inactive);
+}
+
+/* 오늘 막대 */
+.week-chart__day[aria-current="date"] .week-chart__bar {
+  background: var(--mna-chart-bar-active);
+}
+
+/* Genre distribution: 도넛 그래프 + 범례 (최대 5개) → components/chart.md */
+.genre-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 범례(Body 행간 1.5)까지 카드 하단 패딩 28 안에 들어오도록 12 (Figma 20) */
+  gap: var(--mna-space-12);
+  margin-top: auto;
+}
+
+/* 지름 221, 링 두께 54 (Figma 196:6702) */
+.donut {
+  display: block;
+  width: 221px;
+  height: 221px;
+  /* 12시 방향에서 시작해 시계 방향으로 */
+  transform: rotate(-90deg);
+}
+
+.donut__segment {
+  fill: none;
+  stroke-width: 54;
+}
+
+/* 색은 큰 비율부터 chart-1 → chart-5 순서 */
+.chart-color-1 { --series-color: var(--mna-chart-1); }
+.chart-color-2 { --series-color: var(--mna-chart-2); }
+.chart-color-3 { --series-color: var(--mna-chart-3); }
+.chart-color-4 { --series-color: var(--mna-chart-4); }
+.chart-color-5 { --series-color: var(--mna-chart-5); }
+
+.donut__segment[class*="chart-color-"] {
+  stroke: var(--series-color);
+}
+
+/* 범례: 항상 한 줄에 3개 (5개면 3 + 2줄) */
+.legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--mna-space-8) var(--mna-space-12);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend__item {
+  display: flex;
+  align-items: center;
+  gap: var(--mna-space-12);
+  min-width: 0;
+}
+
+.legend__dot {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--mna-radius-full);
+  background: var(--series-color);
+}
+
+/* 장르 이름이 길어도 들어가도록 이름–비율 간격은 8 (Figma 20) */
+.legend__label {
+  display: flex;
+  gap: var(--mna-space-8);
+  min-width: 0;
+}
+
+.legend__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mna-text-secondary);
+}
+
+.legend__value {
+  color: var(--mna-text-muted);
+}
+
+/* Favorite Artist: 제목 아래 한 줄에 1위 이미지 | 2–5위 리스트
+   리스트는 이미지와 같은 높이를 4행이 똑같이 나눠, 위·아래가 이미지에 맞춰집니다.
+   리스트 행(73.5 × 4 = 294)이 들어가도록 헤더–콘텐츠 간격은 20 */
+.card--favorite {
+  gap: var(--mna-space-20);
+}
+
+.favorite {
+  display: grid;
+  grid-template-columns: minmax(0, 307px) minmax(0, 1fr);
+  column-gap: var(--mna-space-60);
+  flex: 1;
+  min-height: 0;
+}
+
+.favorite__top {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: var(--mna-radius-md);
+  overflow: hidden;
+}
+
+.favorite__cover {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 사진 위 · 텍스트 아래 딤드: 위쪽은 부드럽게 사라지고, 텍스트 영역은 검정 50% */
+.favorite__top::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  height: 160px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--mna-bg-dim-strong) 45%,
+    var(--mna-bg-dim-strong) 100%
+  );
+}
+
+.favorite__caption {
+  position: absolute;
+  inset: auto var(--mna-space-20) var(--mna-space-20);
+  display: flex;
+  flex-direction: column;
+}
+
+.favorite__title {
+  margin: 0;
+  overflow: hidden;
+  color: var(--mna-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.favorite__meta {
+  margin: 0; /* 이름과 재생 수 사이 간격 0 */
+  display: flex;
+  align-items: center;
+  gap: var(--mna-space-8);
+  color: var(--mna-text-secondary);
+}
+
+.favorite__meta .plays__icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* 리스트: 이미지 높이를 4행이 똑같이 나눔 */
+.favorite .rank-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.favorite .rank-list > li {
+  display: flex;
+  flex: 1 1 0;
+}
+
+.favorite .rank-item {
+  flex: 1;
+  height: auto;
+}
+
+/* 2행: Genre distribution · Favorite Artist (488 : 795) */
+.report-row--bottom {
+  grid-template-columns: 488fr 795fr;
+  height: 421px;
+}
