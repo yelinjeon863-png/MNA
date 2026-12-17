@@ -67,7 +67,7 @@
         <div class="report-row report-row--top">
           <!-- Listener card (Figma 196:6631) — Light 카드 -->
           <article class="card card--light card--listener">
-            <img class="card__media" src="assets/characters/one-genre-night-owl.png"
+            <img class="card__media" id="listener-character" src="assets/characters/one-genre-night-owl.png"
                  alt="리스너 캐릭터: One Genre Night Owl" />
             <header class="card__header">
               <h3 class="card__title mna-type-s1">Listener card</h3>
@@ -284,6 +284,20 @@
 
     window.addEventListener("hashchange", syncActive);
     syncActive();
+
+    // ---------- Listener card ----------
+    // 페이지를 열 때마다 캐릭터 4개 중 하나를 무작위로 보여 줍니다.
+    // (JS가 꺼져 있으면 HTML에 적힌 One Genre Night Owl이 그대로 보입니다.)
+    const listenerCharacters = [
+      { file: "one-genre-night-owl.png", name: "One Genre Night Owl" },
+      { file: "curious-all-rounder-lark.png", name: "Curious All-Rounder Lark" },
+      { file: "steady-taste-cat.png", name: "Steady Taste Cat" },
+      { file: "free-spirit-capybara.png", name: "Free Spirit Capybara" },
+    ];
+    const listenerImage = document.getElementById("listener-character");
+    const picked = listenerCharacters[Math.floor(Math.random() * listenerCharacters.length)];
+    listenerImage.src = `assets/characters/${picked.file}`;
+    listenerImage.alt = `리스너 캐릭터: ${picked.name}`;
 
     // ---------- Latest played music ----------
     // 재생 버튼: Play ↔ Pause
