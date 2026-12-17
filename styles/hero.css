@@ -70,6 +70,8 @@
 
 .hero__artist {
   color: var(--mna-text-secondary);
+  /* H3(500)보다 가볍게: 곡 제목(H1)과 위계를 더 분명히 나눕니다 */
+  font-weight: 400;
 }
 
 .hero__actions {
