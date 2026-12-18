@@ -329,5 +329,5 @@
    남는 13px는 Favorite Artist에 더합니다: 488 + 24 + 808 = 1320 */
 .report-row--bottom {
   grid-template-columns: 488px 808px;
-  height: 421px;
+  height: 424px; /* Genre · Favorite Artist 카드 높이 */
 }
