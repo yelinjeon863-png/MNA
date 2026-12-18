@@ -86,10 +86,12 @@
   padding-inline: var(--mna-space-12);
 }
 
-/* 오른쪽 앨범 커버 */
+/* 오른쪽 앨범 커버 — Figma 208:6920: 432 × 432, 세로 가운데에서 16px 위
+   (아래 24px는 Music Report 시트가 덮으므로 보이는 영역 기준으로 가운데) */
 .hero__cover {
   flex-shrink: 0;
-  width: min(472px, 40vw);
+  width: min(432px, 40vw);
+  margin-bottom: var(--mna-space-32); /* 가운데 정렬 기준을 16px 위로 */
   aspect-ratio: 1;
   border-radius: var(--mna-radius-md);
   object-fit: cover;
