@@ -36,12 +36,59 @@
 }
 
 /* Listener card: 캐릭터 이미지 위라서 밝은 글자를 씁니다 */
-/* Listener card: 글자 색은 Light 카드 기본값
-   (제목 text/on-light #1A1C29 · 부제 text/on-light-secondary #7A7D8F) */
+/* Listener card — components/card.md "Listener card (예외)"
+   이미지 위 헤더라서 다른 카드(Dark)와 같은 제목·부제 스타일을 쓰고,
+   카드 위쪽에 50% 딤드를 깔아 글자를 읽기 쉽게 합니다. */
+.card--listener .card__header {
+  min-width: 0;
+}
+
 .card--listener .card__title {
   overflow: hidden;
+  color: var(--mna-text-primary); /* #FEFEFE */
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.card--listener .card__subtitle {
+  color: var(--mna-text-secondary); /* #D9D9D9 */
+}
+
+/* 위쪽 딤드: 이미지 위 · 글자 아래 (z-index -1, 이미지보다 뒤에 그려져 위에 보임) */
+.card--listener::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: 160px;
+  background: linear-gradient(
+    to top,
+    transparent 0%,
+    var(--mna-bg-dim-strong) 45%,
+    var(--mna-bg-dim-strong) 100%
+  );
+  pointer-events: none;
+}
+
+/* 다운로드 버튼(Icon S) 배경: bg/surface */
+.card--listener .btn--icon-s {
+  background-color: var(--mna-bg-surface); /* #2D2F3D */
+}
+
+/* 아이콘: 어두운 배경 위에서는 text/primary(#FEFEFE)에 맞춰 흰색으로 */
+.card--listener .btn--icon-s .btn__icon {
+  filter: brightness(0) invert(1);
+}
+
+.card--listener .btn--icon-s:hover {
+  background-color: var(--mna-bg-surface-muted);
+}
+
+/* Hover(밝은 배경)에서는 원래 아이콘 색으로 */
+.card--listener .btn--icon-s:hover .btn__icon {
+  filter: none;
 }
 
 /* Total listening time: KPI 숫자는 카드 하단에 정렬합니다 */

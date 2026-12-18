@@ -34,6 +34,17 @@ Music Report 영역의 모든 위젯(총 감상 시간, 요일별 차트, 장르
 
 > Dark 카드 부제 색은 Figma 미리보기 기준으로 `text/secondary`로 적었습니다. Figma에서 한 번 확인이 필요합니다.
 
+**Listener card (예외)**
+
+캐릭터 이미지가 카드를 가득 채우는 Light 카드라서, 헤더는 이미지 위에 놓입니다.
+
+| 항목 | 값 |
+|---|---|
+| 헤더 | 다른 카드와 같음: 제목(MNA/S1, 캐릭터 이름) 위 · 부제(MNA/Description) 아래 |
+| 제목 / 부제 색 | `--mna-text-primary` / `--mna-text-secondary` (Dark 카드와 같은 쌍) |
+| 딤드 | 카드 위쪽 160px, `--mna-bg-dim-strong`(검정 50%) → 아래로 투명. 이미지 위 · 글자 아래 |
+| 헤더 오른쪽 버튼 | [Button](button.md) Icon S(다운로드), 배경 `--mna-bg-surface` · 아이콘 `--mna-text-primary`(`#FEFEFE`). Hover 때는 배경 `--mna-bg-surface-muted` · 아이콘 원래 색 |
+
 **배치 (카드 그리드)**
 
 - 카드 사이 간격: 가로 `--mna-space-24`, 세로 `--mna-space-32`

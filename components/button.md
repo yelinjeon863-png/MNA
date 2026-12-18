@@ -70,7 +70,7 @@ Hero 영역에서 곡 재생과 좋아요에 쓰는 버튼입니다.
 > - 상태 라벨 행이 Primary 것(Default / Hover / Pressed / Pause)을 복사한 그대로라, 세 번째(불투명도 50%)가 **Pressed인지 Disabled인지** 분명하지 않습니다. 모양은 Disabled에 가깝습니다. 여기서는 라벨대로 Pressed로 적었습니다.
 > - Hover 배경 `#D9D9D9`는 Foundations의 `bg/surface-muted`와 같은 색이지만, 그 토큰의 설명은 "비활성화 아이콘 버튼"입니다. Hover용인지 Disabled용인지 정해 주세요. 지금은 변수 연결 없이 색이 직접 칠해져 있습니다.
 > - 다른 버튼의 상태 규칙(Hover 85%, Pressed mint/700, Disabled 40%)과 다릅니다.
-> - 코드: `.btn--icon-s` ([styles/button.css](../styles/button.css)). Listener card 오른쪽 위 다운로드 버튼에 씁니다 (지금 보이는 캐릭터 이미지를 내려받음).
+> - 코드: `.btn--icon-s` ([styles/button.css](../styles/button.css)). Listener card 오른쪽 위 다운로드 버튼에 씁니다 (지금 보이는 캐릭터 이미지를 내려받음). **Listener card에서는 배경을 `--mna-bg-surface`(`#2D2F3D`), 아이콘을 `--mna-text-primary`(`#FEFEFE`)로 씁니다.** 어두운 배경 위 아이콘은 흰색으로 맞추고, Hover(밝은 배경)에서는 원래 아이콘 색으로 돌아갑니다 ([card.md](card.md) Listener card).
 
 **배치**
 
