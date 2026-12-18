@@ -39,6 +39,8 @@ Hero 영역에서 곡 재생과 좋아요에 쓰는 버튼입니다.
 | Pause (Primary) | 재생 중 상태. 아이콘 `fi-sr-pause` + 라벨 `Pause`, 배경은 Default와 같음 |
 | Disabled | 전체 불투명도 40%, 클릭할 수 없음 (Figma에서는 Icon에만 있음. 코드는 두 타입 모두 지원) |
 
+> Foundations에 비활성화 아이콘 버튼용 `bg/surface-muted`(gray-200 · `#D9D9D9`)가 새로 생겼지만, Button 컴포넌트의 Icon / Disabled는 아직 `bg/surface-inverse` + 불투명도 40%입니다. 컴포넌트가 이 토큰으로 바뀌면 코드도 맞춰 바꿉니다 ([foundation.md](../foundation.md) 1.2).
+
 > Pressed 색은 Figma 규칙에 Primitive(`mint/700`)로 적혀 있고, Variant에는 `icon/accent`가 연결돼 있습니다(둘 다 `#00AE83`). 코드에서는 Semantic 토큰 `--mna-bg-accent-pressed`를 씁니다 ([foundation.md](../foundation.md)의 "컴포넌트에는 Semantic만" 규칙).
 
 > **Figma와 다른 점 (확인 필요)**

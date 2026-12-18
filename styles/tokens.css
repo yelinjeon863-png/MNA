@@ -20,6 +20,7 @@
   --mna-bg-page: var(--mna-navy-950);
   --mna-bg-surface: var(--mna-slate-700);
   --mna-bg-surface-inverse: var(--mna-white);
+  --mna-bg-surface-muted: var(--mna-gray-200); /* 비활성화 아이콘 버튼 (Figma 견본, 변수 미등록) */
   --mna-bg-accent: var(--mna-mint-400);
   --mna-bg-accent-pressed: var(--mna-mint-700); /* Primary 버튼 Pressed */
   --mna-bg-dim: rgba(0, 0, 0, 0.4); /* 이미지 위 검은색 딤드 40% */

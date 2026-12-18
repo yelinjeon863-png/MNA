@@ -37,10 +37,13 @@
 | `--mna-bg-page` | navy-950 | 페이지 배경 |
 | `--mna-bg-surface` | slate-700 | 카드 표면 |
 | `--mna-bg-surface-inverse` | white | 밝은 카드, 아이콘 버튼 |
+| `--mna-bg-surface-muted` | gray-200 | 비활성화(Disabled) 아이콘 버튼 *(Figma에 새로 추가)* |
 | `--mna-bg-accent` | mint-400 | Primary 버튼 |
 | `--mna-bg-accent-pressed` | mint-700 | Primary 버튼 Pressed *(코드에서 추가)* |
 | `--mna-bg-dim` | black 40% | 이미지 위 딤드 (Hero 배경) *(코드에서 추가)* |
 | `--mna-bg-dim-strong` | black 50% | 이미지 위 · 텍스트 아래 딤드 (Favorite Artist 1위) *(코드에서 추가)* |
+
+> **`bg/surface-muted` 확인 필요**: Figma 견본의 설명은 `white`인데 실제 칠은 `#D9D9D9`(gray-200)이고, 아직 변수로 등록되지 않은 견본입니다. 여기서는 실제 색인 gray-200으로 적었습니다. 또 Button 컴포넌트의 Icon / Disabled는 아직 이 토큰 대신 `bg/surface-inverse` + 불투명도 40%를 씁니다.
 
 ### 1.3 Semantic — Text & Icon
 
@@ -207,6 +210,7 @@
   --mna-bg-page: var(--mna-navy-950);
   --mna-bg-surface: var(--mna-slate-700);
   --mna-bg-surface-inverse: var(--mna-white);
+  --mna-bg-surface-muted: var(--mna-gray-200);
   --mna-bg-accent: var(--mna-mint-400);
   --mna-bg-accent-pressed: var(--mna-mint-700);
   --mna-bg-dim: rgba(0, 0, 0, 0.4);
