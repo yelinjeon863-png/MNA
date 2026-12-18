@@ -3,18 +3,20 @@
 ## Overview
 
 Hero 영역에서 곡 재생과 좋아요에 쓰는 버튼입니다.
-타입은 아이콘 + 텍스트 라벨이 있는 **Primary**와 아이콘만 있는 **Icon** 두 가지입니다.
+타입은 아이콘 + 텍스트 라벨이 있는 **Primary**, 아이콘만 있는 **Icon**(60), 작은 아이콘 버튼 **Icon S**(44) 세 가지입니다.
 
 | 속성 | 값 |
 |---|---|
 | Type | `Primary`, `Icon` |
 | State (Primary) | `Default`, `Hover`, `Pressed`, `Pause` |
 | State (Icon) | `Default`, `Hover`, `Pressed`, `Disabled` |
+| State (Icon S) | `Default`, `Hover`, `Pressed` |
 
 ## Role
 
 - **Primary**: 화면의 핵심 동작(재생) 하나를 실행합니다. **한 화면 영역에 1개만** 둡니다.
 - **Icon**: 보조 동작(좋아요, 공유 등)을 아이콘 하나로 실행합니다. Primary 오른쪽에 붙여 씁니다.
+- **Icon S**: 덜 중요한 부가 동작(다운로드 등)을 작은 원형 버튼으로 실행합니다. Icon 오른쪽, 그룹의 맨 끝에 둡니다. *(Figma에 새로 추가)*
 
 ## Tokens
 
@@ -47,10 +49,34 @@ Hero 영역에서 곡 재생과 좋아요에 쓰는 버튼입니다.
 > - 아이콘 색이 SVG마다 다릅니다: play `#2D2F3D`, pause `#374957`, Example의 play `#0C0E26`(= `text/on-accent`). 코드는 컴포넌트 원본(play `#2D2F3D`, pause `#374957`)을 그대로 씁니다.
 > - Pause Variant는 라벨이 24px·높이 60, Default는 S1 22px·높이 57입니다. 코드는 규칙대로 **라벨 S1 22px, 높이 60 고정**으로 통일했습니다.
 
+### Icon S (작은 아이콘 버튼) *(Figma에 새로 추가)*
+
+| 항목 | 값 |
+|---|---|
+| 크기 | 44 × 44 정사각 |
+| 모서리 | `--mna-radius-full` (Figma 값 86.667 → 알약형으로 정리) |
+| 배경 | `--mna-bg-surface-inverse` (`#FEFEFE`) |
+| 아이콘 | `fi-sr-download` 16px, 가운데 정렬 · 색 `#2D2F3D`(= slate-700) |
+| 패딩 | 14 (정사각, 아이콘 16 + 14 × 2 = 44) |
+
+| 상태 | 표현 |
+|---|---|
+| Default | 배경 `--mna-bg-surface-inverse` |
+| Hover | 배경 `#D9D9D9` (= gray-200 · `--mna-bg-surface-muted`) |
+| Pressed | 버튼 전체 불투명도 50%, 아이콘 색 `#D9D9D9` |
+
+> **Figma 확인 필요**
+> - Icon S는 아직 **컴포넌트가 아닌 일반 프레임**이고, Button 컴포넌트 세트(Variants)에 들어 있지 않습니다. 레이어 이름도 `Frame 2147240434` 등입니다.
+> - 상태 라벨 행이 Primary 것(Default / Hover / Pressed / Pause)을 복사한 그대로라, 세 번째(불투명도 50%)가 **Pressed인지 Disabled인지** 분명하지 않습니다. 모양은 Disabled에 가깝습니다. 여기서는 라벨대로 Pressed로 적었습니다.
+> - Hover 배경 `#D9D9D9`는 Foundations의 `bg/surface-muted`와 같은 색이지만, 그 토큰의 설명은 "비활성화 아이콘 버튼"입니다. Hover용인지 Disabled용인지 정해 주세요. 지금은 변수 연결 없이 색이 직접 칠해져 있습니다.
+> - 다른 버튼의 상태 규칙(Hover 85%, Pressed mint/700, Disabled 40%)과 다릅니다.
+> - 아직 코드(대시보드 화면)에는 넣지 않았습니다.
+
 **배치**
 
 - 버튼 사이 간격: `--mna-space-24`
-- 순서: Primary가 항상 왼쪽, Icon이 오른쪽
+- 순서: Primary → Icon → Icon S (왼쪽부터). 높이가 다르므로 세로 가운데 정렬합니다.
+- 예시(Button group): `▶ Play` · 좋아요(Icon) · 다운로드(Icon S)
 
 ## Features
 
@@ -60,7 +86,7 @@ Hero 영역에서 곡 재생과 좋아요에 쓰는 버튼입니다.
 - Disabled 상태에서는 클릭과 포커스를 막습니다 (`disabled` 속성).
 - **라벨 작성 규칙**: 동사 한 단어로 짧게 씁니다 (예: `Play`, `Save`).
 - Primary 배경은 `bg/accent`, 라벨은 `text/on-accent` 조합만 씁니다. 다른 색 조합은 만들지 않습니다.
-- Icon 버튼은 텍스트가 없으므로 `aria-label`을 반드시 넣습니다 (예: `aria-label="좋아요"`).
+- Icon · Icon S 버튼은 텍스트가 없으므로 `aria-label`을 반드시 넣습니다 (예: `aria-label="좋아요"`, `aria-label="다운로드"`).
 
 ## Figma
 
@@ -68,3 +94,4 @@ Hero 영역에서 곡 재생과 좋아요에 쓰는 버튼입니다.
 - Button 섹션: [Button](https://www.figma.com/design/4848orVV2EHFiMaBbtFiq7/labvoid-2026-2?node-id=203-31&m=dev)
 - 컴포넌트 세트(Variants): [Button](https://www.figma.com/design/4848orVV2EHFiMaBbtFiq7/labvoid-2026-2?node-id=203-30&m=dev)
 - 사용 예시(Button group): [Example](https://www.figma.com/design/4848orVV2EHFiMaBbtFiq7/labvoid-2026-2?node-id=203-53&m=dev)
+- Icon S 상태 모음: [Icon S](https://www.figma.com/design/4848orVV2EHFiMaBbtFiq7/labvoid-2026-2?node-id=214-7128&m=dev)
