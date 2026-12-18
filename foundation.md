@@ -105,7 +105,7 @@
 
 타이포그래피는 **7단계(H1–H3, S1–S2, Body, Description)** 로만 씁니다.
 단계마다 크기·무게·자간을 변수로 정의했고(`MNA/Typography` 컬렉션), 텍스트 스타일(`MNA/H1` 등)이 이 변수에 연결돼 있어 **변수 값만 바꾸면 전체에 반영**됩니다.
-**행간은 모든 단계 150% (`1.5`)** 입니다.
+**행간은 H1만 130% (`1.3`), 나머지 단계는 150% (`1.5`)** 입니다. 큰 제목은 행간이 넓으면 위아래 여백이 커 보여서 H1만 좁혔습니다.
 
 | Level | Size | Weight | Letter spacing | 쓰임 (원본 값 → 정리) | Sample |
 |---|---|---|---|---|---|
@@ -133,6 +133,7 @@
 | `--mna-type-{level}-size` | 64 | 48 | 32 | 22 | 20 | 16 | 13 |
 | `--mna-type-{level}-weight` | 500 | 500 | 500 | 500 | 500 | 400 | 400 |
 | `--mna-type-{level}-letter-spacing` | -1.28 | -0.72 | -0.32 | 0 | 0 | 0 | 0 |
+| 행간 (line-height) | 1.3 (`--mna-type-h1-line-height`) | 1.5 | 1.5 | 1.5 | 1.5 | 1.5 | 1.5 |
 
 (level = `h1` `h2` `h3` `s1` `s2` `body` `description`, 단위 px)
 
@@ -251,6 +252,7 @@
   --mna-type-h1-size: 64px;
   --mna-type-h1-weight: 500;
   --mna-type-h1-letter-spacing: -1.28px;
+  --mna-type-h1-line-height: 1.3;
 
   --mna-type-h2-size: 48px;
   --mna-type-h2-weight: 500;
