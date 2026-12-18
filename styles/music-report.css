@@ -28,10 +28,10 @@
   gap: var(--mna-space-24);
 }
 
-/* 1행: Listener card · Total listening time · Listening time (382 : 432 : 458)
-   Listener card는 캐릭터 이미지(382×370)에 글자가 들어 있어 잘리지 않게 폭을 고정합니다 */
+/* 1행: Listener card · Total listening time · Listening time (고정 폭, Figma 그대로)
+   382 + 24 + 432 + 24 + 458 = 1320 */
 .report-row--top {
-  grid-template-columns: 382px 432fr 458fr;
+  grid-template-columns: 382px 432px 458px;
   height: 370px;
 }
 
@@ -120,8 +120,8 @@
   flex-direction: column;
   align-items: center;
   gap: var(--mna-space-16);
-  /* 기본 42, 공간이 모자라면 7개가 똑같이 줄어듭니다 */
-  flex: 0 1 42px;
+  /* 막대 폭 42 고정 */
+  flex: 0 0 42px;
   min-width: 0;
   color: var(--mna-text-primary);
   text-align: center;
@@ -237,7 +237,7 @@
 
 .favorite {
   display: grid;
-  grid-template-columns: minmax(0, 307px) minmax(0, 1fr);
+  grid-template-columns: 307px 1fr; /* 1위 이미지 307 고정, 나머지는 2–5위 리스트 */
   column-gap: var(--mna-space-60);
   flex: 1;
   min-height: 0;
@@ -324,8 +324,10 @@
   height: auto;
 }
 
-/* 2행: Genre distribution · Favorite Artist (488 : 795) */
+/* 2행: Genre distribution · Favorite Artist (고정 폭)
+   Figma는 488 · 795에 카드 사이 37이지만, 카드 사이는 md 규칙(space/24)을 따르고
+   남는 13px는 Favorite Artist에 더합니다: 488 + 24 + 808 = 1320 */
 .report-row--bottom {
-  grid-template-columns: 488fr 795fr;
+  grid-template-columns: 488px 808px;
   height: 421px;
 }

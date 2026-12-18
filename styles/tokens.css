@@ -93,6 +93,7 @@
   --mna-type-description-letter-spacing: 0;
 
   /* ---------- Spacing ---------- */
+  --mna-page-width: 1440px; /* 고정 페이지 폭 */
   --mna-space-4: 4px;
   --mna-space-8: 8px;
   --mna-space-12: 12px;
@@ -112,8 +113,15 @@
   box-sizing: border-box;
 }
 
+/* 반응형이 아닌 고정 레이아웃: 페이지 폭 1440px.
+   창이 더 좁으면 가로 스크롤, 더 넓으면 가운데 정렬 (foundation.md 4. Spacing) */
+html {
+  background: var(--mna-bg-page);
+}
+
 body {
-  margin: 0;
+  width: var(--mna-page-width);
+  margin: 0 auto;
   background: var(--mna-bg-page);
   color: var(--mna-text-primary);
   font-family: var(--mna-font-text);
