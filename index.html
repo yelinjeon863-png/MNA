@@ -49,7 +49,10 @@
         </div>
 
         <div class="hero__actions">
-          <button class="btn btn--primary mna-type-s1" type="button" id="play-button" aria-pressed="false">Play</button>
+          <button class="btn btn--primary mna-type-s1" type="button" id="play-button" aria-pressed="false">
+            <img class="btn__icon" id="play-icon" src="assets/play.svg" width="24" height="24" alt="" />
+            <span id="play-label">Play</span>
+          </button>
           <button class="btn btn--icon btn--like" type="button" id="like-button" aria-pressed="true" aria-label="좋아요">
             <img class="btn__icon" src="assets/heart.svg" width="24" height="24" alt="" />
           </button>
@@ -302,10 +305,14 @@
     // ---------- Latest played music ----------
     // 재생 버튼: Play ↔ Pause
     const playButton = document.getElementById("play-button");
+    // 아이콘(fi-sr-play ↔ fi-sr-pause)과 라벨을 함께 바꿉니다.
+    const playIcon = document.getElementById("play-icon");
+    const playLabel = document.getElementById("play-label");
     playButton.addEventListener("click", () => {
       const playing = playButton.getAttribute("aria-pressed") !== "true";
       playButton.setAttribute("aria-pressed", String(playing));
-      playButton.textContent = playing ? "Pause" : "Play";
+      playIcon.src = playing ? "assets/pause.svg" : "assets/play.svg";
+      playLabel.textContent = playing ? "Pause" : "Play";
     });
 
     // 좋아요 버튼: 누를 때마다 켜고 끕니다

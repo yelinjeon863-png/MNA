@@ -3,12 +3,13 @@
 ## Overview
 
 Hero 영역에서 곡 재생과 좋아요에 쓰는 버튼입니다.
-타입은 텍스트 라벨이 있는 **Primary**와 아이콘만 있는 **Icon** 두 가지이고, 상태는 4가지(Default / Hover / Pressed / Disabled)입니다.
+타입은 아이콘 + 텍스트 라벨이 있는 **Primary**와 아이콘만 있는 **Icon** 두 가지입니다.
 
 | 속성 | 값 |
 |---|---|
 | Type | `Primary`, `Icon` |
-| State | `Default`, `Hover`, `Pressed`, `Disabled` |
+| State (Primary) | `Default`, `Hover`, `Pressed`, `Pause` |
+| State (Icon) | `Default`, `Hover`, `Pressed`, `Disabled` |
 
 ## Role
 
@@ -19,24 +20,30 @@ Hero 영역에서 곡 재생과 좋아요에 쓰는 버튼입니다.
 
 | 항목 | Primary | Icon |
 |---|---|---|
-| 크기 | 높이 60 고정, 너비는 라벨에 맞춤 | 60 × 60 정사각 |
+| 크기 | 높이 60 고정, 너비는 아이콘 + 라벨에 맞춤 | 60 × 60 정사각 |
 | 모서리 | `--mna-radius-full` | `--mna-radius-full` |
 | 패딩 | 상하 `--mna-space-12` · 좌우 `--mna-space-32` | 18 (정사각) |
 | 배경 | `--mna-bg-accent` | `--mna-bg-surface-inverse` |
-| 라벨 / 아이콘 색 | `--mna-text-on-accent` | `--mna-icon-accent` |
+| 구성 | 아이콘 24px + 라벨, 간격 `--mna-space-12` | 아이콘 24px |
+| 아이콘 | `fi-sr-play` ↔ `fi-sr-pause` (`assets/play.svg`, `assets/pause.svg`) | `assets/heart.svg` |
+| 라벨 / 아이콘 색 | 라벨 `--mna-text-on-accent` · 아이콘은 SVG 파일 색 그대로 | `--mna-icon-accent` |
 | 타이포 | MNA/S1 (Poppins 22 / 500 / 1.5) | — |
-| 아이콘 크기 | — | 24px |
 
 **상태별 변화**
 
 | 상태 | 표현 |
 |---|---|
-| Default | 기본 |
+| Default | 기본. Primary는 `▶ Play` |
 | Hover | 배경 불투명도 85% |
-| Pressed | 배경 `--mna-mint-700` |
-| Disabled | 전체 불투명도 40%, 클릭할 수 없음 |
+| Pressed | 배경 `--mna-bg-accent-pressed` (= `--mna-mint-700` · `#00AE83`) |
+| Pause (Primary) | 재생 중 상태. 아이콘 `fi-sr-pause` + 라벨 `Pause`, 배경은 Default와 같음 |
+| Disabled | 전체 불투명도 40%, 클릭할 수 없음 (Figma에서는 Icon에만 있음. 코드는 두 타입 모두 지원) |
 
-> Pressed 색은 Figma 규칙에 Primitive(`mint/700`)로 적혀 있습니다. 코드에서는 `--mna-bg-accent-pressed` 같은 Semantic 토큰을 추가해서 쓰는 것을 권장합니다 ([foundation.md](../foundation.md)의 "컴포넌트에는 Semantic만" 규칙).
+> Pressed 색은 Figma 규칙에 Primitive(`mint/700`)로 적혀 있고, Variant에는 `icon/accent`가 연결돼 있습니다(둘 다 `#00AE83`). 코드에서는 Semantic 토큰 `--mna-bg-accent-pressed`를 씁니다 ([foundation.md](../foundation.md)의 "컴포넌트에는 Semantic만" 규칙).
+
+> **Figma와 다른 점 (확인 필요)**
+> - 아이콘 색이 SVG마다 다릅니다: play `#2D2F3D`, pause `#374957`, Example의 play `#0C0E26`(= `text/on-accent`). 코드는 컴포넌트 원본(play `#2D2F3D`, pause `#374957`)을 그대로 씁니다.
+> - Pause Variant는 라벨이 24px·높이 60, Default는 S1 22px·높이 57입니다. 코드는 규칙대로 **라벨 S1 22px, 높이 60 고정**으로 통일했습니다.
 
 **배치**
 
@@ -46,6 +53,7 @@ Hero 영역에서 곡 재생과 좋아요에 쓰는 버튼입니다.
 ## Features
 
 - 클릭하면 해당 동작(재생, 좋아요 등)을 실행합니다.
+- **재생 토글 (Primary)**: 누를 때마다 `▶ Play` ↔ `⏸ Pause`로 아이콘과 라벨이 함께 바뀌고, `aria-pressed`(재생 중 `true`)로 상태를 알립니다. 아이콘은 장식이라 `alt=""`로 둡니다.
 - Hover, Pressed, Disabled 상태를 시각적으로 구분합니다.
 - Disabled 상태에서는 클릭과 포커스를 막습니다 (`disabled` 속성).
 - **라벨 작성 규칙**: 동사 한 단어로 짧게 씁니다 (예: `Play`, `Save`).

@@ -24,6 +24,7 @@
 
 /* ---------- Primary ---------- */
 .btn--primary {
+  gap: var(--mna-space-12); /* 아이콘 24px ↔ 라벨 */
   padding: var(--mna-space-12) var(--mna-space-32);
   background-color: var(--mna-bg-accent);
   color: var(--mna-text-on-accent);
@@ -49,7 +50,8 @@
   background-color: color-mix(in srgb, var(--mna-bg-surface-inverse) 85%, transparent);
 }
 
-/* 아이콘 24px (색: icon/accent — SVG 파일에 들어 있음) */
+/* 아이콘 24px — 색은 SVG 파일에 들어 있음
+   Icon 버튼: heart.svg(icon/accent) · Primary: play.svg / pause.svg */
 .btn__icon {
   display: block;
   width: 24px;
