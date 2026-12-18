@@ -154,8 +154,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* 범례(Body 행간 1.5)까지 카드 하단 패딩 28 안에 들어오도록 12 (Figma 20) */
-  gap: var(--mna-space-12);
+  gap: var(--mna-space-32); /* 도넛 – 범례 간격 */
   margin-top: auto;
 }
 
@@ -329,5 +328,5 @@
    남는 13px는 Favorite Artist에 더합니다: 488 + 24 + 808 = 1320 */
 .report-row--bottom {
   grid-template-columns: 488px 808px;
-  height: 424px; /* Genre · Favorite Artist 카드 높이 */
+  height: 440px; /* Genre · Favorite Artist 카드 높이 (도넛–범례 32가 들어가도록) */
 }

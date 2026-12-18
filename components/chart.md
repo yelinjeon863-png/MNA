@@ -171,7 +171,7 @@ Music Report의 **Genre distribution** 카드 안에 있는 도넛 그래프입�
 |---|---|
 | 도넛 지름 | 221px |
 | 링 두께 | 54px (안쪽 구멍 지름 약 113px) |
-| 도넛 – 범례 간격 | `--mna-space-20` |
+| 도넛 – 범례 간격 | `--mna-space-32` |
 | 범례 배치 | 한 줄에 3칸 그리드, 가로 간격 `--mna-space-12`, 세로 간격 `--mna-space-8` |
 | 범례 색 점 | 16 × 16, `--mna-radius-full` |
 | 색 점 – 이름 간격 | `--mna-space-12` |
