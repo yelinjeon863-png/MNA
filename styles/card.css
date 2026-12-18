@@ -24,6 +24,20 @@
   margin: 0;
 }
 
+/* 부제(작은 글씨)가 제목 위에 오는 헤더 */
+.card__header--eyebrow {
+  flex-direction: column-reverse;
+  min-width: 0;
+}
+
+/* 헤더 + 오른쪽 버튼 한 줄 */
+.card__header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mna-space-12);
+}
+
 /* 부제는 한 줄로 끝냅니다 */
 .card__subtitle {
   overflow: hidden;

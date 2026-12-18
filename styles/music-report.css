@@ -36,12 +36,12 @@
 }
 
 /* Listener card: 캐릭터 이미지 위라서 밝은 글자를 씁니다 */
+/* Listener card: 글자 색은 Light 카드 기본값
+   (제목 text/on-light #1A1C29 · 부제 text/on-light-secondary #7A7D8F) */
 .card--listener .card__title {
-  color: var(--mna-text-primary); /* #FEFEFE */
-}
-
-.card--listener .card__subtitle {
-  color: var(--mna-text-secondary); /* #D9D9D9 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Total listening time: KPI 숫자는 카드 하단에 정렬합니다 */

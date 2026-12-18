@@ -72,10 +72,19 @@
           <article class="card card--light card--listener">
             <img class="card__media" id="listener-character" src="assets/characters/one-genre-night-owl.png"
                  alt="리스너 캐릭터: One Genre Night Owl" />
-            <header class="card__header">
-              <h3 class="card__title mna-type-s1">Listener card</h3>
-              <p class="card__subtitle mna-type-description">Your listening activity character</p>
-            </header>
+            <div class="card__header-row">
+              <!-- Figma: 부제가 위, 캐릭터 이름이 아래 (DOM은 제목 먼저, 화면은 column-reverse) -->
+              <header class="card__header card__header--eyebrow">
+                <h3 class="card__title mna-type-s1" id="listener-name">One Genre Night Owl</h3>
+                <p class="card__subtitle mna-type-description">Your listening activity character</p>
+              </header>
+              <!-- Button / Icon S — 지금 보이는 캐릭터 카드 이미지를 내려받습니다 -->
+              <a class="btn btn--icon-s" id="listener-download"
+                 href="assets/characters/one-genre-night-owl.png" download="one-genre-night-owl.png"
+                 aria-label="캐릭터 카드 다운로드">
+                <img class="btn__icon" src="assets/download.svg" width="16" height="16" alt="" />
+              </a>
+            </div>
           </article>
 
           <!-- Total listening time (Figma 196:6635) — Dark 카드, 이번 달 감상 시간 합계 -->
@@ -301,6 +310,10 @@
     const picked = listenerCharacters[Math.floor(Math.random() * listenerCharacters.length)];
     listenerImage.src = `assets/characters/${picked.file}`;
     listenerImage.alt = `리스너 캐릭터: ${picked.name}`;
+    document.getElementById("listener-name").textContent = picked.name;
+    const listenerDownload = document.getElementById("listener-download");
+    listenerDownload.href = `assets/characters/${picked.file}`;
+    listenerDownload.download = picked.file;
 
     // ---------- Latest played music ----------
     // 재생 버튼: Play ↔ Pause
