@@ -75,7 +75,7 @@ Hero 영역에서 곡 재생과 좋아요에 쓰는 버튼입니다.
 **배치**
 
 - 버튼 사이 간격: `--mna-space-24`
-- **Hero(Latest played music) 예외**: 버튼 묶음 컨테이너 패딩 `--mna-space-4`, Play(Primary) 버튼 좌우 패딩 `--mna-space-12` (기본값 32 대신). 코드: [styles/hero.css](../styles/hero.css) `.hero__actions`
+- **Hero(Latest played music) 예외**: 버튼 묶음 컨테이너 패딩 `--mna-space-4`, Play(Primary) 버튼 좌우 패딩 `--mna-space-16` (기본값 32 대신). 코드: [styles/hero.css](../styles/hero.css) `.hero__actions`
 - 순서: Primary → Icon → Icon S (왼쪽부터). 높이가 다르므로 세로 가운데 정렬합니다.
 - 예시(Button group): `▶ Play` · 좋아요(Icon) · 다운로드(Icon S)
 

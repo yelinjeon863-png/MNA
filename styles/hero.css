@@ -81,9 +81,9 @@
   padding: var(--mna-space-4); /* 버튼 묶음 컨테이너 패딩 4 */
 }
 
-/* Hero의 Play 버튼만 좌우 패딩 12 (컴포넌트 기본값은 32) */
+/* Hero의 Play 버튼만 좌우 패딩 16 (컴포넌트 기본값은 32) */
 .hero__actions .btn--primary {
-  padding-inline: var(--mna-space-12);
+  padding-inline: var(--mna-space-16);
 }
 
 /* 오른쪽 앨범 커버 — Figma 208:6920: 432 × 432, 세로 가운데에서 16px 위
